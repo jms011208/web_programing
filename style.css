@@ -1,0 +1,403 @@
+:root {
+  color-scheme: light;
+  --background: #f3f6fa;
+  --surface: #ffffff;
+  --text: #192638;
+  --muted: #526176;
+  --primary: #234ec4;
+  --primary-dark: #183a97;
+  --border: #dce3ed;
+  --completed-background: #eaf1ff;
+  --planned-background: #f1f3f6;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family:
+    "Noto Sans KR",
+    "Malgun Gothic",
+    "Apple SD Gothic Neo",
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+a:focus-visible {
+  outline: 3px solid #bf5200;
+  outline-offset: 5px;
+}
+
+.container {
+  width: min(1080px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* 키보드 사용자를 위한 본문 바로가기 */
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  padding: 10px 16px;
+  transform: translateY(-180%);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* 소개 */
+.profile-header {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.profile-text {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.affiliation {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.introduction {
+  margin: 8px 0 0;
+}
+
+.github-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.github-link:hover {
+  background: var(--primary-dark);
+  color: #ffffff;
+}
+
+/* 공통 영역 */
+.main-content {
+  display: grid;
+  gap: 24px;
+  padding-block: 32px 48px;
+}
+
+.card {
+  min-width: 0;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 6px 22px rgba(25, 38, 56, 0.04);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-number {
+  margin: 0;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+.section-description {
+  margin: 12px 0 22px;
+  color: var(--muted);
+}
+
+/* 실적 표 */
+.table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+caption {
+  padding-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 15px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  background: #f5f7fb;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+th:first-child,
+td:first-child {
+  width: 120px;
+  white-space: nowrap;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+  width: 110px;
+}
+
+th:nth-child(3) {
+  width: 42%;
+}
+
+.category {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--completed-background);
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 수강 과목 */
+.course-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.course-list li {
+  padding-left: 4px;
+}
+
+.course-type {
+  display: inline-block;
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* 주차별 링크 */
+.status-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.status-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.completed-dot {
+  background: var(--primary);
+}
+
+.planned-dot {
+  background: #808b9a;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week-item {
+  display: flex;
+  min-height: 94px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 8px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.week-number {
+  font-weight: 700;
+}
+
+.week-status {
+  font-size: 0.8rem;
+}
+
+.completed {
+  border-color: #b4c9f4;
+  background: var(--completed-background);
+  color: var(--primary-dark);
+}
+
+.completed:hover {
+  border-color: var(--primary);
+  background: #dbe7ff;
+  color: var(--primary-dark);
+}
+
+.planned {
+  border-color: var(--border);
+  background: var(--planned-background);
+  color: var(--muted);
+}
+
+/* 하단 */
+.site-footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* 태블릿 */
+@media (max-width: 800px) {
+  .week-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card {
+    padding: 24px;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 560px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .profile-header {
+    padding: 32px 0;
+  }
+
+  .profile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .main-content {
+    gap: 18px;
+    padding-top: 22px;
+  }
+
+  .card {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+  }
+
+  table {
+    min-width: 620px;
+  }
+
+  .course-type {
+    margin-left: 6px;
+  }
+
+  .week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
