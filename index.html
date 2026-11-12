@@ -1,291 +1,461 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta
-    name="description"
-    content="소프트웨어를 공부하는 학생의 실적과 학습 기록을 담은 이력서입니다."
-  >
-  <title>활동명 | 개인 이력서</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>달빛 카페 메뉴판</title>
+
+<!-- 화면이 그려지기 전에 모드를 정한다: 저장된 선택 > 기기 설정 > 다크(기본) -->
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem('moonlight-theme');
+    if (saved === 'light' || saved === 'dark') theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    var wantsLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    theme = wantsLight ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <a class="skip-link" href="#main-content">본문 바로가기</a>
+<div class="wrap" id="top">
 
-  <!-- F-01 소개 / F-02 연락 채널 -->
-  <header class="profile-header">
-    <div class="container profile">
-      <div class="profile-text">
-        <p class="eyebrow">STUDENT RESUME</p>
-
-        <h1>jms1208</h1>
-
-        <p class="affiliation">상명대학교 소프트웨어학과 1학년</p>
-
-        <!-- 관심 분야를 포함한 1문장, 50자 이내로 수정 -->
-        <p class="introduction">
-          게임 개발과 물리엔진을 활용한 개발에 관심이 있는 학생입니다.
-        </p>
-      </div>
-
-      <!-- YOUR_GITHUB_ID를 본인 GitHub 아이디로 변경 -->
-      <!-- GitHub 프로필 링크는 페이지에 이 1개만 유지 -->
-      <a
-        class="github-link"
-        href="https://github.com/jms011208"
-      >
-        GitHub 프로필
-        <span aria-hidden="true">↗</span>
-      </a>
-    </div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="달빛 카페 처음으로">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      <span>달빛 카페</span>
+    </a>
+    <button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="다크 모드" title="라이트·다크 모드 전환">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+    </button>
   </header>
 
-  <main id="main-content" class="container main-content">
-    <!-- F-03 실적 목록 -->
-    <section class="card" aria-labelledby="achievements-title">
-      <div class="section-heading">
-        <p class="section-number">01</p>
-        <h2 id="achievements-title">실적</h2>
+  <section class="hero">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+    <h1>달빛 카페</h1>
+    <p>밤하늘 아래, 따뜻한 한 잔</p>
+  </section>
+  <hr class="divider">
+
+  <noscript><p class="noscript">이 메뉴판은 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
+
+  <main id="menu">
+    <h2 class="section-title">메뉴</h2>
+
+    <div class="controls">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="search" type="search" placeholder="메뉴 이름 검색" aria-label="메뉴 이름 검색" autocomplete="off">
       </div>
-
-      <p class="section-description">
-        프로젝트, 활동과 학습 경험을 최신순으로 정리했습니다.
-      </p>
-
-      <div class="table-wrapper">
-        <table>
-          <caption>
-            실적별 시기, 분류, 내용 및 본인 역할
-          </caption>
-
-          <thead>
-            <tr>
-              <th scope="col">시기</th>
-              <th scope="col">분류</th>
-              <th scope="col">내용</th>
-              <th scope="col">본인 역할</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <!--
-              반드시 사실에 기반한 본인 실적으로 변경
-              시기는 YYYY.MM 형식으로 작성하고 최신순으로 정렬
-              분류: 프로젝트 / 수상 / 자격 / 활동 / 교육
-            -->
-
-            <tr>
-              <td>2026.05</td>
-              <td><span class="category">프로젝트</span></td>
-              <td>LLM을 활용한 리뷰 자동 응답기 구현</td>
-              <td>LLM의 페르소나 작성 및 LLM 학습을 위한 리뷰 데이터 수집 및 정리</td>
-            </tr>
-
-            <tr>
-              <td>2025.08</td>
-              <td><span class="category">프로젝트</span></td>
-              <td>유니티 게임 엔진에 대한 학습을 기반으로 간단한 게임 개발</td>
-              <td>게임에 대한 전반적인 이동 및 상호작용, 흐름 구현</td>
-            </tr>
-
-            <tr>
-              <td>2024.04</td>
-              <td><span class="category">프로젝트</span></td>
-              <td>Llama를 활용한 운전자 상태 분석 시스템 구현</td>
-              <td>운전자 상태 이미지의 라벨링 및 Llama 학습</td>
-            </tr>
-
-            <tr>
-              <td>2020.11</td>
-              <td><span class="category">수상</span></td>
-              <td>고등학생 밴드 대회 3등 수상</td>
-              <td>드럼 세션</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="cats" role="group" aria-label="분류">
+        <button type="button" class="cat-btn" data-cat="전체" aria-pressed="true"><span class="ico" data-icon="all"></span>전체</button>
+        <button type="button" class="cat-btn" data-cat="커피" aria-pressed="false"><span class="ico" data-icon="coffee"></span>커피</button>
+        <button type="button" class="cat-btn" data-cat="음료" aria-pressed="false"><span class="ico" data-icon="drink"></span>음료</button>
+        <button type="button" class="cat-btn" data-cat="디저트" aria-pressed="false"><span class="ico" data-icon="dessert"></span>디저트</button>
       </div>
+    </div>
+    <p id="result-msg" class="result-msg" role="status" aria-live="polite"></p>
+
+    <div class="shop">
+      <div id="grid" class="grid"></div>
+
+      <aside class="cart" aria-label="장바구니">
+        <div class="cart-head">
+          <h2>장바구니</h2>
+          <button type="button" id="cart-clear" class="btn-clear">비우기</button>
+        </div>
+        <p id="cart-empty" class="cart-empty">장바구니가 비어 있습니다.</p>
+        <ul id="cart-list" class="cart-list" hidden></ul>
+        <p id="cart-total" class="cart-total" aria-live="polite">합계: 0원</p>
+      </aside>
+    </div>
+
+    <section class="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title" class="section-title">후기</h2>
+      <form id="review-form" class="review-form" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="nick">별명 <span class="count" id="nick-count">0/10</span></label>
+          <input id="nick" type="text" placeholder="별명을 입력하세요 (최대 10자)">
+        </div>
+        <div class="field">
+          <label for="text">후기 내용 <span class="count" id="text-count">0/100</span></label>
+          <textarea id="text" rows="3" placeholder="후기를 입력하세요 (최대 100자)"></textarea>
+        </div>
+        <button type="submit" id="review-submit" class="btn-primary" disabled>등록</button>
+      </form>
+      <p id="review-empty" class="review-empty">아직 후기가 없습니다.</p>
+      <ul id="review-list" class="review-list" hidden></ul>
     </section>
 
-    <!-- F-04 수강 과목 -->
-    <section class="card" aria-labelledby="courses-title">
-      <div class="section-heading">
-        <p class="section-number">02</p>
-        <h2 id="courses-title">수강 과목</h2>
-      </div>
-
-      <p class="section-description">
-        2026학년도 2학기 수강 과목입니다.
-      </p>
-
-      <!--
-        실제 수강 중인 모든 과목으로 수정하세요.
-        각 과목의 이수 구분도 실제 정보에 맞게 작성하세요.
-      -->
-      <ul class="course-list">
-        <li>
-          <a href="#weekly-practice">
-            웹프로그래밍 및 AI에이전트 활용
-          </a>
-          <span class="course-type">전공</span>
-        </li>
-
-        <li>
-          <span>영상 처리</span>
-          <span class="course-type">전공</span>
-        </li>
-
-        <li>
-          <span>사고와 표현</span>
-          <span class="course-type">교양</span>
-        </li>
-
-        <li>
-          <span>색채 심리학</span>
-          <span class="course-type">교양</span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- F-05 본 과목 주차별 링크 -->
-    <section
-      id="weekly-practice"
-      class="card"
-      aria-labelledby="weekly-title"
-    >
-      <div class="section-heading">
-        <p class="section-number">03</p>
-        <h2 id="weekly-title">웹프로그래밍 주차별 실습</h2>
-      </div>
-
-      <p class="section-description">
-        완료한 주차는 실습 페이지로 연결되며, 미진행 주차는 예정으로 표시합니다.
-      </p>
-
-      <ul class="status-legend" aria-label="주차별 진행 상태 안내">
-        <li>
-          <span class="status-dot completed-dot" aria-hidden="true"></span>
-          실습 완료: 링크 제공
-        </li>
-        <li>
-          <span class="status-dot planned-dot" aria-hidden="true"></span>
-          예정: 링크 없음
-        </li>
-      </ul>
-
-      <!--
-        실제 진행한 주차만 아래 예시와 같이 변경
-
-        <li>
-          <a class="week-item completed" href="실제-실습-페이지-주소">
-            <span class="week-number">1주차</span>
-            <span class="week-status">실습 완료</span>
-          </a>
-        </li>
-
-      -->
-      <ol class="week-grid">
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">1주차</span>
-            <span class="week-status"></span>
-          </div>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">2주차</span>
-            <span class="week-status"></span>
-          </div>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">3주차</span>
-            <span class="week-status"></span>
-          </div>
-        </li>
-        <li>
-          <a class="week-item completed" href="doc04.html">
-            <span class="week-number">4주차</span>
-            <span class="week-status">실습 완료</span>
-          </a>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">5주차</span>
-            <span class="week-status"></span>
-          </div>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">6주차</span>
-            <span class="week-status"></span>
-          </div>
-        </li>
-        <li>
-          <a class="week-item completed" href="doc07.html">
-            <span class="week-number">7주차</span>
-            <span class="week-status">실습 완료</span>
-          </a>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">8주차</span>
-            <span class="week-status">예정</span>
-          </div>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">9주차</span>
-            <span class="week-status">예정</span>
-          </div>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">10주차</span>
-            <span class="week-status">예정</span>
-          </div>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">11주차</span>
-            <span class="week-status">예정</span>
-          </div>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">12주차</span>
-            <span class="week-status">예정</span>
-          </div>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">13주차</span>
-            <span class="week-status">예정</span>
-          </div>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">14주차</span>
-            <span class="week-status">예정</span>
-          </div>
-        </li>
-        <li>
-          <div class="week-item planned">
-            <span class="week-number">15주차</span>
-            <span class="week-status">예정</span>
-          </div>
-        </li>
-      </ol>
+    <section class="info" aria-labelledby="info-title">
+      <h2 id="info-title" class="section-title">영업 안내</h2>
+      <dl class="info-grid">
+        <div><dt>영업시간</dt><dd>매일 18:00 – 24:00</dd></div>
+        <div><dt>위치</dt><dd>서울시 달빛구 보름로 12</dd></div>
+        <div><dt>휴무</dt><dd>연중무휴</dd></div>
+      </dl>
     </section>
   </main>
 
-  <!-- F-06 최종 수정일 -->
-  <footer class="site-footer">
-    <div class="container">
-      <!-- 배포 저장소의 마지막 커밋 날짜로 직접 변경 -->
-      <p>최종 수정일: 2026-10-19</p>
-    </div>
-  </footer>
+  <footer class="site-footer">© 2026 달빛 카페</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 상수 ---------- */
+  var KEY_CART = 'moonlight-cart';
+  var KEY_REVIEWS = 'moonlight-reviews';
+  var KEY_THEME = 'moonlight-theme';
+  var NICK_MAX = 10;
+  var TEXT_MAX = 100;
+
+  var MENU = [
+    { id: 1,  name: '달빛 라떼',       category: '커피',   price: 6500 },
+    { id: 2,  name: '아메리카노',      category: '커피',   price: 4500 },
+    { id: 3,  name: '카페라떼',        category: '커피',   price: 5500 },
+    { id: 4,  name: '콜드브루',        category: '커피',   price: 5500 },
+    { id: 5,  name: '보름달 밀크티',   category: '음료',   price: 6800 },
+    { id: 6,  name: '캐모마일 티',     category: '음료',   price: 5500 },
+    { id: 7,  name: '유자 에이드',     category: '음료',   price: 6000 },
+    { id: 8,  name: '오미자 티',       category: '음료',   price: 5800 },
+    { id: 9,  name: '초승달 아포가토', category: '디저트', price: 7000 },
+    { id: 10, name: '달 모양 쿠키',    category: '디저트', price: 3500 },
+    { id: 11, name: '밤 몽블랑',       category: '디저트', price: 7500 },
+    { id: 12, name: '티라미수',        category: '디저트', price: 7000 }
+  ];
+  var ICON_OF = { '커피': 'coffee', '음료': 'drink', '디저트': 'dessert' };
+
+  // 아이콘은 이 파일 안의 고정된 값이다. (사용자가 입력한 글자는 절대 여기에 넣지 않는다)
+  var SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICONS = {
+    all: SVG_OPEN + '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>',
+    coffee: SVG_OPEN + '<path d="M4 9h12v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.2a2.4 2.4 0 0 1 0 4.8H15.6"/><path d="M8 3.5c0 1 1 1.3 1 2.3S8 7 8 7"/><path d="M12 3.5c0 1 1 1.3 1 2.3S12 7 12 7"/></svg>',
+    drink: SVG_OPEN + '<path d="M6 8h12l-1.3 10.6a2 2 0 0 1-2 1.7H9.3a2 2 0 0 1-2-1.7L6 8z"/><path d="M6.7 13h10.6"/><path d="M13.5 8l1.6-5H18"/></svg>',
+    dessert: SVG_OPEN + '<path d="M3.5 20h17"/><path d="M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 15.5c1.4 1.1 2.3 1.1 3.5 0s2.2-1.1 3.5 0 2.3 1.1 3.5 0 2.2-1.1 3.5 0"/><path d="M12 12V9.5"/><path d="M12 6.3c.8.9.8 1.8 0 2.6-.8-.8-.8-1.7 0-2.6z"/></svg>'
+  };
+
+  /* ---------- 도우미 ---------- */
+  function $(id) { return document.getElementById(id); }
+
+  // 사용자가 입력한 글자가 들어가는 곳은 모두 textContent로만 채운다.
+  function make(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function setIcon(node, name) { node.innerHTML = ICONS[name]; }
+
+  function readJSON(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw === null ? null : JSON.parse(raw);
+    } catch (e) { return null; }
+  }
+  function writeJSON(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
+
+  var segmenter = (typeof Intl !== 'undefined' && Intl.Segmenter) ? new Intl.Segmenter('ko', { granularity: 'grapheme' }) : null;
+  function glyphs(s) {
+    return segmenter ? Array.from(segmenter.segment(s), function (x) { return x.segment; }) : Array.from(s);
+  }
+  function glen(s) { return glyphs(s).length; }
+
+  /* ---------- 라이트·다크 모드 ---------- */
+  var root = document.documentElement;
+  var toggle = $('theme-toggle');
+
+  function currentTheme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    toggle.setAttribute('aria-checked', String(theme === 'dark'));
+  }
+  function savedTheme() {
+    try {
+      var v = localStorage.getItem(KEY_THEME);
+      return (v === 'light' || v === 'dark') ? v : null;
+    } catch (e) { return null; }
+  }
+
+  applyTheme(currentTheme());
+  toggle.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(KEY_THEME, next); } catch (e) {}
+  });
+
+  // 토글을 누른 적이 없으면, 기기 설정이 바뀔 때 화면도 따라 바꾼다.
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  if (mq) {
+    var onSchemeChange = function (e) {
+      if (savedTheme()) return;
+      applyTheme(e.matches ? 'light' : 'dark');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSchemeChange);
+    else if (mq.addListener) mq.addListener(onSchemeChange);
+  }
+
+  /* ---------- 분류 아이콘 채우기 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-icon]'), function (node) {
+    setIcon(node, node.getAttribute('data-icon'));
+  });
+
+  /* ---------- 메뉴 카드 ---------- */
+  var grid = $('grid');
+  var cards = MENU.map(function (item) {
+    var card = make('article', 'card');
+    card.setAttribute('data-id', String(item.id));
+
+    var cat = make('div', 'card-cat');
+    var ico = make('span', 'ico');
+    setIcon(ico, ICON_OF[item.category]);
+    cat.appendChild(ico);
+    cat.appendChild(make('span', '', item.category));
+
+    var add = make('button', 'btn-add', '담기');
+    add.type = 'button';
+    add.setAttribute('aria-label', item.name + ' 장바구니에 담기');
+
+    card.appendChild(cat);
+    card.appendChild(make('h3', 'card-name', item.name));
+    card.appendChild(make('div', 'card-price', won(item.price)));
+    card.appendChild(add);
+    grid.appendChild(card);
+    return { el: card, item: item };
+  });
+
+  /* ---------- 검색 + 분류 (함께 적용) ---------- */
+  var searchEl = $('search');
+  var resultMsg = $('result-msg');
+  var catButtons = Array.prototype.slice.call(document.querySelectorAll('.cat-btn'));
+  var activeCat = '전체';
+
+  function norm(s) { return s.normalize('NFC').toLowerCase(); }
+
+  function applyFilter() {
+    var q = norm(searchEl.value.trim());
+    var count = 0;
+    cards.forEach(function (c) {
+      var okCat = activeCat === '전체' || c.item.category === activeCat;
+      var okQuery = q === '' || norm(c.item.name).indexOf(q) !== -1;
+      var show = okCat && okQuery;
+      c.el.hidden = !show;
+      if (show) count++;
+    });
+    if (q === '') resultMsg.textContent = '';
+    else resultMsg.textContent = count > 0 ? '검색 결과가 총 ' + count + '개입니다.' : '검색 결과가 없습니다.';
+  }
+
+  searchEl.addEventListener('input', applyFilter);
+  catButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeCat = btn.getAttribute('data-cat');
+      catButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      applyFilter();
+    });
+  });
+
+  /* ---------- 장바구니 ---------- */
+  var cartList = $('cart-list');
+  var cartEmpty = $('cart-empty');
+  var cartTotal = $('cart-total');
+  var cartClear = $('cart-clear');
+  var cart = {};   // { 메뉴 번호: 수량 }
+
+  function menuById(id) {
+    for (var i = 0; i < MENU.length; i++) if (MENU[i].id === id) return MENU[i];
+    return null;
+  }
+
+  function loadCart() {
+    var data = readJSON(KEY_CART);
+    var result = {};
+    if (data && typeof data === 'object' && !Array.isArray(data)) {
+      Object.keys(data).forEach(function (key) {
+        var id = Number(key);
+        var qty = data[key];
+        if (menuById(id) && Number.isSafeInteger(qty) && qty >= 1) result[id] = qty;
+      });
+    }
+    cart = result;
+  }
+  function saveCart() { writeJSON(KEY_CART, cart); }
+
+  function renderCart() {
+    cartList.textContent = '';
+    var total = 0;
+    var kinds = 0;
+    MENU.forEach(function (m) {
+      var qty = cart[m.id];
+      if (!qty) return;
+      kinds++;
+      total += m.price * qty;
+
+      var li = make('li', 'cart-item');
+      li.appendChild(make('div', 'cart-item-name', m.name));
+
+      var row = make('div', 'cart-item-row');
+      var q = make('div', 'qty');
+      var minus = make('button', '', '−');
+      minus.type = 'button';
+      minus.setAttribute('data-act', 'dec');
+      minus.setAttribute('data-id', String(m.id));
+      minus.setAttribute('aria-label', m.name + ' 수량 줄이기');
+      var plus = make('button', '', '+');
+      plus.type = 'button';
+      plus.setAttribute('data-act', 'inc');
+      plus.setAttribute('data-id', String(m.id));
+      plus.setAttribute('aria-label', m.name + ' 수량 늘리기');
+      q.appendChild(minus);
+      q.appendChild(make('span', 'qty-num', String(qty)));
+      q.appendChild(plus);
+
+      row.appendChild(q);
+      row.appendChild(make('span', 'cart-line-price', won(m.price * qty)));
+      li.appendChild(row);
+      cartList.appendChild(li);
+    });
+
+    cartList.hidden = kinds === 0;
+    cartEmpty.hidden = kinds !== 0;
+    cartClear.disabled = kinds === 0;
+    cartTotal.textContent = '합계: ' + won(total);
+  }
+
+  function addToCart(id) { cart[id] = (cart[id] || 0) + 1; saveCart(); renderCart(); }
+  function removeOne(id) {
+    if (!cart[id]) return;
+    cart[id] -= 1;
+    if (cart[id] <= 0) delete cart[id];
+    saveCart();
+    renderCart();
+  }
+
+  grid.addEventListener('click', function (e) {
+    var btn = e.target.closest('.btn-add');
+    if (!btn) return;
+    addToCart(Number(btn.closest('.card').getAttribute('data-id')));
+  });
+  cartList.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var id = Number(btn.getAttribute('data-id'));
+    if (btn.getAttribute('data-act') === 'inc') addToCart(id);
+    else removeOne(id);
+  });
+  cartClear.addEventListener('click', function () {
+    cart = {};
+    saveCart();
+    renderCart();
+  });
+
+  /* ---------- 후기 ---------- */
+  var form = $('review-form');
+  var nickEl = $('nick');
+  var textEl = $('text');
+  var nickCount = $('nick-count');
+  var textCount = $('text-count');
+  var submitBtn = $('review-submit');
+  var reviewList = $('review-list');
+  var reviewEmpty = $('review-empty');
+  var reviews = [];   // 새 후기가 맨 앞
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function dateText(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function validForm() {
+    var nick = nickEl.value.trim();
+    var text = textEl.value.trim();
+    return nick !== '' && text !== '' && glen(nickEl.value) <= NICK_MAX && glen(textEl.value) <= TEXT_MAX;
+  }
+  function refreshForm() {
+    nickCount.textContent = glen(nickEl.value) + '/' + NICK_MAX;
+    textCount.textContent = glen(textEl.value) + '/' + TEXT_MAX;
+    submitBtn.disabled = !validForm();
+  }
+
+  // 글자 수 제한: 한글을 조합하는 중에는 건드리지 않고, 조합이 끝나면 넘친 글자를 자른다.
+  function bindLimit(el, max) {
+    var composing = false;
+    function clamp() {
+      var chars = glyphs(el.value);
+      if (chars.length > max) el.value = chars.slice(0, max).join('');
+    }
+    el.addEventListener('compositionstart', function () { composing = true; });
+    el.addEventListener('compositionend', function () { composing = false; clamp(); refreshForm(); });
+    el.addEventListener('input', function () { if (!composing) clamp(); refreshForm(); });
+  }
+  bindLimit(nickEl, NICK_MAX);
+  bindLimit(textEl, TEXT_MAX);
+
+  function loadReviews() {
+    var data = readJSON(KEY_REVIEWS);
+    var result = [];
+    if (Array.isArray(data)) {
+      data.forEach(function (r) {
+        if (!r || typeof r.nick !== 'string' || typeof r.text !== 'string' || typeof r.at !== 'number' || !isFinite(r.at)) return;
+        var nick = r.nick.trim();
+        var text = r.text.trim();
+        if (nick === '' || text === '' || glen(nick) > NICK_MAX || glen(text) > TEXT_MAX) return;
+        result.push({ nick: nick, text: text, at: r.at });
+      });
+    }
+    result.sort(function (a, b) { return b.at - a.at; });   // 새 후기가 맨 위
+    reviews = result;
+  }
+  function saveReviews() { writeJSON(KEY_REVIEWS, reviews); }
+
+  function renderReviews() {
+    reviewList.textContent = '';
+    reviews.forEach(function (r) {
+      var li = make('li', 'review');
+      var meta = make('div', 'review-meta');
+      meta.appendChild(make('span', 'review-nick', r.nick));       // textContent: 입력한 글자 그대로
+      meta.appendChild(make('span', 'review-date', dateText(r.at)));
+      li.appendChild(meta);
+      li.appendChild(make('p', 'review-text', r.text));            // textContent: 입력한 글자 그대로
+      reviewList.appendChild(li);
+    });
+    reviewList.hidden = reviews.length === 0;
+    reviewEmpty.hidden = reviews.length !== 0;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validForm()) return;
+    reviews.unshift({ nick: nickEl.value.trim(), text: textEl.value.trim(), at: Date.now() });
+    saveReviews();
+    renderReviews();
+    nickEl.value = '';
+    textEl.value = '';
+    refreshForm();
+  });
+
+  /* ---------- 시작 ---------- */
+  loadCart();
+  renderCart();
+  loadReviews();
+  renderReviews();
+  refreshForm();
+  applyFilter();
+})();
+</script>
 </body>
 </html>
