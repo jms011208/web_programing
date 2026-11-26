@@ -1,460 +1,760 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<title>달빛 카페 메뉴판</title>
-
-<!-- 화면이 그려지기 전에 모드를 정한다: 저장된 선택 > 기기 설정 > 다크(기본) -->
-<script>
-(function () {
-  var theme = null;
-  try {
-    var saved = localStorage.getItem('moonlight-theme');
-    if (saved === 'light' || saved === 'dark') theme = saved;
-  } catch (e) {}
-  if (!theme) {
-    var wantsLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    theme = wantsLight ? 'light' : 'dark';
-  }
-  document.documentElement.setAttribute('data-theme', theme);
-})();
-</script>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>(주)펜테크 | 옥상·외벽 방수 전문 – 특허 공법 건물 보수</title>
+<meta name="description" content="기존 방수층을 뜯지 않고 특허 복합시트(루프가드 7공정)로 옥상·외벽을 통째로 덧씌워 누수를 막습니다. 2007년 설립 건물보수 전문 (주)펜테크. 상담 1599-7041">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<div class="wrap" id="top">
+<a href="#book" class="skip">상담 예약 바로가기</a>
+<div class="demo-ribbon">※ 홈페이지 개선 시안(시연용)입니다. 실제 서버로 전송되지 않으며, 입력 내용은 이 컴퓨터 브라우저에만 저장됩니다.</div>
 
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="달빛 카페 처음으로">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
-      <span>달빛 카페</span>
+<!-- 헤더 -->
+<header>
+  <div class="wrap hd">
+    <a href="#top" class="logo" aria-label="펜테크 홈">
+      <img class="logo-img" src="images/logo.webp" width="154" height="40" alt="(주)펜테크 Paint Technology">
+      <small class="logo-sub">옥상·외벽 방수<br>건물보수 전문</small>
     </a>
-    <button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="true" aria-label="다크 모드" title="라이트·다크 모드 전환">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
-    </button>
-  </header>
+    <nav aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#how">누수 막는 원리</a></li>
+        <li><a href="#services">시공 분야</a></li>
+        <li><a href="#gallery">시공 현장</a></li>
+        <li><a href="#why">왜 펜테크인가</a></li>
+        <li><a href="#process">진행 절차</a></li>
+        <li><a href="#trust">특허·인증</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+      </ul>
+    </nav>
+    <div class="hd-right">
+      <button class="fontbtn" id="fontBtn" aria-pressed="false">가 글자 크게</button>
+      <a href="tel:15997041" class="hd-tel"><span>전화 상담</span><b>1599-7041</b></a>
+    </div>
+  </div>
+</header>
 
-  <section class="hero">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
-    <h1>달빛 카페</h1>
-    <p>밤하늘 아래, 따뜻한 한 잔</p>
-  </section>
-  <hr class="divider">
-
-  <noscript><p class="noscript">이 메뉴판은 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
-
-  <main id="menu">
-    <h2 class="section-title">메뉴</h2>
-
-    <div class="controls">
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-        <input id="search" type="search" placeholder="메뉴 이름 검색" aria-label="메뉴 이름 검색" autocomplete="off">
+<main id="top">
+<!-- 히어로 -->
+<section class="hero" style="padding:0">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="images/hero-1.webp" alt="">
+    <img src="images/hero-2.webp" alt="">
+    <img src="images/hero-3.webp" alt="">
+  </div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="badge">특허 ‘노출식 차열방수 복합공법’ · 루프가드 7공정</span>
+      <h1>물 새는 옥상·외벽,<br>뜯지 않고 <em>특허 복합시트</em>로<br>통째로 덧씌워 막습니다</h1>
+      <p class="lead">새는 곳만 실리콘·방수테이프로 막으면 또 샙니다.<br>루프가드는 보강시트에 방수재를 흠뻑 먹여 지붕 전체를 <b>끊김 없는 하나의 방수층</b>으로 만듭니다.</p>
+      <ul class="hero-facts">
+        <li>✔ 기존 방수층·슁글 철거 없이 시공</li>
+        <li>✔ 7단계로 나눠 겹겹이 시공</li>
+        <li>✔ 마지막 층은 햇빛 반사 차열 코팅</li>
+      </ul>
+      <div class="hero-btns">
+        <a href="tel:15997041" class="btn btn-call">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          전화로 바로 상담 1599-7041
+        </a>
+        <a href="#book" class="btn btn-book">📝 상담 예약 남기기 (1분)</a>
+        <a href="#how" class="hero-how">어떻게 막는지 그림으로 보기 ▼</a>
       </div>
-      <div class="cats" role="group" aria-label="분류">
-        <button type="button" class="cat-btn" data-cat="전체" aria-pressed="true"><span class="ico" data-icon="all"></span>전체</button>
-        <button type="button" class="cat-btn" data-cat="커피" aria-pressed="false"><span class="ico" data-icon="coffee"></span>커피</button>
-        <button type="button" class="cat-btn" data-cat="음료" aria-pressed="false"><span class="ico" data-icon="drink"></span>음료</button>
-        <button type="button" class="cat-btn" data-cat="디저트" aria-pressed="false"><span class="ico" data-icon="dessert"></span>디저트</button>
+      <p class="hero-note">✔ 이름과 전화번호만 남기시면 담당자가 먼저 전화드립니다.</p>
+    </div>
+    <div class="hero-card">
+      <h2>어디가 문제이신가요? 눌러주세요 👇</h2>
+      <div class="quick">
+        <button data-pick="지붕·옥상"><span class="e">🏠</span>지붕·옥상 누수</button>
+        <button data-pick="외벽"><span class="e">🧱</span>외벽 균열·누수</button>
+        <button data-pick="주차장 바닥"><span class="e">🅿️</span>주차장 바닥</button>
+        <button data-pick="미끄럼방지"><span class="e">🚶</span>미끄러운 바닥</button>
+        <button data-pick="잘 모르겠음" class="full">🤔 잘 모르겠어요 – 와서 봐주세요</button>
       </div>
     </div>
-    <p id="result-msg" class="result-msg" role="status" aria-live="polite"></p>
+  </div>
+</section>
 
-    <div class="shop">
-      <div id="grid" class="grid"></div>
+<!-- 신뢰 숫자 -->
+<div class="trust">
+  <div class="wrap">
+    <ul>
+      <li><b>18<small>년</small></b><span>2007년 설립</span></li>
+      <li><b>13<small>건</small></b><span>방수·차열 특허</span></li>
+      <li><b>5<small>종</small></b><span>건설 면허 보유</span></li>
+      <li><b>환경표지·KC</b><span>자재 인증 획득</span></li>
+      <li><b>해외</b><span>필리핀·베트남 진출</span></li>
+    </ul>
+  </div>
+</div>
 
-      <aside class="cart" aria-label="장바구니">
-        <div class="cart-head">
-          <h2>장바구니</h2>
-          <button type="button" id="cart-clear" class="btn-clear">비우기</button>
+<!-- 현장 사진 -->
+<section class="field" aria-labelledby="fieldTitle">
+  <div class="wrap">
+    <div class="field-hd">
+      <h2 id="fieldTitle">하청 없이, <em>펜테크 기술팀이 직접</em> 올라갑니다</h2>
+      <p>외벽은 로프로, 지붕은 직접 걸어서, 점검은 드론으로. 건물 보수의 모든 현장을 직접 합니다.</p>
+    </div>
+    <div class="field-grid">
+      <figure class="f-big"><img src="images/work-rope.webp" alt="로프에 매달려 아파트 외벽을 보수하는 작업자들" loading="lazy"><figcaption>🧗 로프 타고 외벽 보수·도장</figcaption></figure>
+      <figure><img src="images/work-roof.webp" alt="옥상 경사 지붕에 방수재를 바르는 작업자" loading="lazy"><figcaption>🏠 옥상 지붕 방수</figcaption></figure>
+      <figure><img src="images/work-drone.webp" alt="아파트 외벽을 촬영하는 드론" loading="lazy"><figcaption>🚁 드론으로 외벽 균열 점검</figcaption></figure>
+      <figure><img src="images/work-metalroof.webp" alt="금속 지붕 위에서 방수 코팅을 하는 작업자" loading="lazy"><figcaption>🔩 금속 지붕 방수 코팅</figcaption></figure>
+      <figure><img src="images/work-repair.webp" alt="손상된 옥상 바닥을 보수하는 작업자" loading="lazy"><figcaption>🔧 손상 부위 먼저 보수</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 누수 막는 원리 -->
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="kicker">HOW IT WORKS</div>
+      <h2>펜테크는 이렇게 누수를 막습니다</h2>
+      <p>대표가 유튜브 ‘옥상남TV’에서 현장마다 직접 보여드리는 바로 그 공법입니다.</p>
+    </div>
+
+    <!-- 1. 왜 새나 -->
+    <div class="cause">
+      <h3 class="how-h">① 옥상은 왜 다시 샐까요?</h3>
+      <div class="cause-grid">
+        <div class="cause-card"><span class="e">🌡️</span><b>여름·겨울 온도차</b><p>1년에 50℃ 넘게 오르내리면서 기존 방수층이 늘었다 줄었다를 반복합니다.</p></div>
+        <div class="cause-arrow" aria-hidden="true">▶</div>
+        <div class="cause-card"><img class="cause-img" src="images/cause-roof-damage.webp" alt="갈라지고 벗겨진 낡은 옥상 방수층" loading="lazy"><b>방수층 갈라짐·들뜸</b><p>낡은 도막 방수층이 지치면 실금이 가고, 이음매와 모서리가 들뜹니다.</p></div>
+        <div class="cause-arrow" aria-hidden="true">▶</div>
+        <div class="cause-card bad"><span class="e">💧</span><b>틈으로 빗물 침투</b><p>갈라진 틈으로 물이 스며들어 천장 얼룩·곰팡이·누수가 생깁니다.</p></div>
+      </div>
+      <div class="patch">
+        <div class="patch-x">✖ 이렇게 막으면 또 샙니다</div>
+        <ul>
+          <li><b>실리콘으로 이음부 땜질</b> – 시간이 지나면 벌어지고 갈라져 빗물이 다시 들어옵니다.</li>
+          <li><b>방수테이프·우레탄폼 붙이기</b> – 건물주가 직접 막아 봐도 근본 해결이 어렵습니다.</li>
+          <li><b>경사 지붕에 우레탄만 바르기</b> – 방수재가 비탈을 따라 흘러내려 두께가 안 나옵니다.</li>
+        </ul>
+        <p>새는 <u>점</u>만 막지 말고, 지붕 <u>전체를 면</u>으로 덮어야 합니다.</p>
+      </div>
+    </div>
+
+    <!-- 2. 루프가드 7공정 -->
+    <div class="method">
+      <div>
+        <h3 class="how-h">② 해결: 특허 루프가드 <span class="o">7공정</span></h3>
+        <p class="method-lead">아크릴계 방수재와 <b>장섬유 폴리에스터 시트</b>를 하나로 붙이는 복합공법입니다. 시트에 방수재를 흠뻑 먹여(함침) 바닥과 완전히 밀착시키기 때문에 잘 떨어지지 않고, 금이 가도 시트가 버텨 줍니다.</p>
+        <div class="analogy">
+          <div class="an old"><span>🧥</span><b>일반 도막 방수</b>두꺼운 옷 <u>한 벌</u><small>한 곳이 찢어지면 그대로 샘</small></div>
+          <div class="an vs">VS</div>
+          <div class="an new"><span>🦺</span><b>펜테크 루프가드</b>기능성 옷 <u>여러 벌</u><small>층마다 역할을 나눠 겹겹이 보호</small></div>
         </div>
-        <p id="cart-empty" class="cart-empty">장바구니가 비어 있습니다.</p>
-        <ul id="cart-list" class="cart-list" hidden></ul>
-        <p id="cart-total" class="cart-total" aria-live="polite">합계: 0원</p>
+        <ul class="method-pts">
+          <li><b>뜯지 않고 덧씌움</b> – 기존 방수층은 물론 슁글도 철거하지 않고 시공해 철거·폐기물 비용을 줄입니다.</li>
+          <li><b>통째로 감쌈</b> – 난간 윗부분(두겁대)까지 옥상 전체를 시트로 덮어 경계·이음매가 들뜨지 않습니다.</li>
+          <li><b>실리콘 없이 겹침</b> – 시트 겹치는 부분도 방수재로 함침해 붙입니다.</li>
+          <li><b>경사·곡면 지붕도 같은 두께</b> – 시트가 방수재를 잡아 줘 기울어진 지붕, 돔 지붕에도 일정한 방수층이 생깁니다.</li>
+        </ul>
+        <div class="roofs">
+          <b>이런 지붕에 시공합니다</b>
+          <span>아파트 옥상</span><span>돔·곡면 지붕</span><span>슁글 지붕</span><span>빌라·단독주택</span><span>교회 지붕</span><span>체육관 징크 지붕</span><span>금속기와</span><span>파라펫(난간)</span>
+        </div>
+      </div>
+      <ol class="layers" aria-label="루프가드 7공정 (아래에서 위로)">
+        <li class="l7"><i>7</i><b>상도 차열 코팅</b><span>햇빛 반사, 옥상 온도·냉방비 ↓</span></li>
+        <li class="l6"><i>6</i><b>중도 2차 도포</b><span>방수층 두께 확보</span></li>
+        <li class="l5"><i>5</i><b>중도 1차 도포</b><span>시트 위를 고르게 덮음</span></li>
+        <li class="l4"><i>3·4</i><b>폴리시트 부착 + 중도 함침</b><span>핵심! 시트에 방수재를 흠뻑 적셔 밀착</span></li>
+        <li class="l2"><i>2</i><b>코너·취약부 띠 보강</b><span>물이 잘 새는 모서리 먼저 보강</span></li>
+        <li class="l1"><i>1</i><b>하도(프라이머) 도포</b><span>바닥과 방수층을 단단히 접착</span></li>
+        <li class="l0"><b>시공 전 점검 · 기존 바닥</b><span>드론·육안 점검, 이물질 제거, 파손부 보수</span></li>
+      </ol>
+    </div>
+    <div class="ba">
+      <figure><img src="images/before-after-tile.webp" alt="기와 지붕에 방수층을 입히는 시공 과정" loading="lazy"><figcaption><b>시공 중</b> 기와 지붕 위에 방수층을 한 겹씩 입히는 과정</figcaption></figure>
+      <figure><img src="images/after-roof.webp" alt="루프가드로 마감된 파란 옥상 지붕" loading="lazy"><figcaption><b>시공 완료</b> 지붕 전체가 이음매 없는 한 겹으로</figcaption></figure>
+    </div>
+
+    <!-- 3. 외벽 + 진단 -->
+    <div class="how-more">
+      <div class="more-card">
+        <img class="more-img" src="images/cause-wall-crack.webp" alt="외벽 하단의 균열과 들뜬 도장면" loading="lazy">
+        <h3 class="how-h">③ 외벽도 같은 원리 – <span class="o">월가드</span></h3>
+        <p>옥상에서 검증된 복합시트 특허공법을 세워진 벽에 그대로 적용합니다.</p>
+        <ol class="mini-steps">
+          <li>0.3mm 이상 균열을 고탄성 퍼티·몰탈로 메움</li>
+          <li>균열 위에 보수용 폴리시트를 방수재로 함침</li>
+          <li>마지막에 방수페인트로 색을 입혀 마감</li>
+        </ol>
+        <p class="small">ALC(경량 블록) 외벽은 떼어내지 않고 시트로 감싸고, 파라펫(옥상 난간)도 통째로 감싸 시공합니다.</p>
+      </div>
+      <div class="more-card">
+        <img class="more-img" src="images/work-drone.webp" alt="아파트 외벽을 점검하는 드론" loading="lazy">
+        <h3 class="how-h">④ 시공 전, 정확히 찾기 – <span class="o">에어레카</span></h3>
+        <p>드론으로 외벽 전체를 찍고 AI가 <b>균열의 위치·폭·길이</b>를 자동으로 찾아냅니다.</p>
+        <ol class="mini-steps">
+          <li>드론 고해상도 촬영</li>
+          <li>AI가 균열 자동 판독, 외벽 3D 재구성</li>
+          <li>필요한 곳에 정확히 시공 → 시공 전·후 비교</li>
+        </ol>
+        <p class="small">“어디를 얼마나 고쳐야 하나”를 데이터로 보여드려 공사 범위·비용 다툼을 줄입니다.</p>
+      </div>
+    </div>
+
+    <h3 class="how-h" style="text-align:center;margin-top:10px">⑤ 실제 현장 영상으로 확인하세요</h3>
+    <div class="cases">
+      <a class="case" href="https://www.youtube.com/watch?v=sTFb4LSxTj0" target="_blank" rel="noopener">
+        <span class="case-tag">돔 지붕 · 교회</span>
+        <b>실리콘으로 막아도 또 새던 돔 지붕</b>
+        <p>동판 이음부를 실리콘으로 반복 보수했지만 다시 새던 돔. 루프가드로 돔 전체를 하나의 연속된 방수층으로 덮었습니다.</p>
+        <span class="case-go">▶ 영상 보기</span>
+      </a>
+      <a class="case" href="https://www.youtube.com/watch?v=BxXbgglq7a4" target="_blank" rel="noopener">
+        <span class="case-tag">다세대주택 · 파라펫 슁글</span>
+        <b>직접 시공 3일 만에 하자, 결국 전문가에게</b>
+        <p>경사면에서 우레탄이 흘러내린 현장. 기존 슁글을 뜯지 않고 하도→시트→함침→중도→상도로 시공했습니다.</p>
+        <span class="case-go">▶ 영상 보기</span>
+      </a>
+      <a class="case" href="https://www.youtube.com/watch?v=EfTPOOMEutk" target="_blank" rel="noopener">
+        <span class="case-tag">20년 된 다세대주택</span>
+        <b>“30군데 알아봤습니다” 건물주가 고른 이유</b>
+        <p>방수테이프·우레탄폼으로 막아도 반복되던 누수. 직영 시공과 투명한 공사 과정을 보고 선택했습니다.</p>
+        <span class="case-go">▶ 영상 보기</span>
+      </a>
+    </div>
+
+    <a class="yt" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener">
+      <span class="yt-play" aria-hidden="true">▶</span>
+      <span><b>시공 과정을 영상으로 직접 확인하세요</b><small>유튜브 ‘옥상남TV’ – 펜테크 대표가 현장에서 공정 하나하나를 설명합니다</small></span>
+      <span class="yt-go">보러 가기 ›</span>
+    </a>
+  </div>
+</section>
+
+<!-- 서비스 -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="kicker">WHAT WE DO</div>
+      <h2>펜테크는 이런 공사를 가장 잘합니다</h2>
+      <p>어려운 공법 이름은 몰라도 괜찮습니다. 증상만 보고 고르세요.</p>
+    </div>
+    <div class="svc">
+      <article class="svc-card">
+        <div class="svc-photo"><img src="images/svc-roof.webp" alt="금속 지붕에 방수재를 뿌리는 작업자" loading="lazy"><span>🏠</span></div>
+        <div class="q">"비 오면 천장에 물이 새요"</div>
+        <h3>지붕·옥상 방수<small>루프가드</small></h3>
+        <p>폴리에스터 시트를 방수재로 함침해 옥상 전체를 통째로 덧씌우는 7공정 특허 공법.</p>
+        <ul>
+          <li>내구성 10년 이상 (일반 방수 3~5년)</li>
+          <li>차열 코팅으로 여름철 냉방비 절감</li>
+          <li>슬라브·슁글·기와·칼라강판·파라펫</li>
+        </ul>
+        <button class="btn btn-navy" data-pick="지붕·옥상">이 공사 상담 예약</button>
+      </article>
+      <article class="svc-card">
+        <div class="svc-photo"><img src="images/svc-wall.webp" alt="로프로 외벽을 보수하는 작업자" loading="lazy"><span>🧱</span></div>
+        <div class="q">"외벽에 금이 가고 페인트가 들떠요"</div>
+        <h3>외벽 보수·방수<small>월가드</small></h3>
+        <p>균열을 고탄성 퍼티로 메우고 폴리시트를 함침한 뒤 방수페인트로 마감합니다.</p>
+        <ul>
+          <li>루프가드 복합시트 공법을 외벽에 적용</li>
+          <li>AI·드론 외벽 균열 진단(에어레카)</li>
+          <li>ALC 외벽·적벽돌·아파트 외벽</li>
+        </ul>
+        <button class="btn btn-navy" data-pick="외벽">이 공사 상담 예약</button>
+      </article>
+      <article class="svc-card">
+        <div class="svc-photo"><img src="images/svc-parking.webp" alt="도장 마감된 지하주차장 바닥" loading="lazy"><span>🅿️</span></div>
+        <div class="q">"주차장 바닥이 깨지고 먼지가 나요"</div>
+        <h3>지하주차장 바닥<small>펜터가드</small></h3>
+        <p>환경표지 인증받은 친환경 바닥재로 튼튼하고 깔끔하게 마감합니다.</p>
+        <ul>
+          <li>도막형 바닥재 환경표지 인증</li>
+          <li>콘크리트 바닥용 친환경 도료 특허</li>
+          <li>지하주차장·공장·창고 바닥</li>
+        </ul>
+        <button class="btn btn-navy" data-pick="주차장 바닥">이 공사 상담 예약</button>
+      </article>
+      <article class="svc-card">
+        <div class="svc-photo"><img src="images/svc-slip.webp" alt="미끄럼방지 포장된 보행로" loading="lazy"><span>🚶</span></div>
+        <div class="q">"경사로·계단이 미끄러워 위험해요"</div>
+        <h3>미끄럼방지 포장<small>로드가드</small></h3>
+        <p>잘 닳지 않고 열도 덜 받는 미끄럼방지 포장재로 안전사고를 예방합니다.</p>
+        <ul>
+          <li>내마모·차열 미끄럼방지 포장재 특허</li>
+          <li>단체표준·환경표지 인증</li>
+          <li>경사로·보행로·주차장 진입로</li>
+        </ul>
+        <button class="btn btn-navy" data-pick="미끄럼방지">이 공사 상담 예약</button>
+      </article>
+      <article class="svc-card">
+        <div class="svc-photo"><img src="images/svc-polyurea.webp" alt="롤러로 방수재를 바르는 모습" loading="lazy"><span>🛡️</span></div>
+        <div class="q">"냄새 적고 튼튼한 방수재를 찾아요"</div>
+        <h3>친환경 방수재<small>폴리우레아</small></h3>
+        <p>KC 인증·환경표지 인증을 받은 고강도 방수재를 직접 생산합니다.</p>
+        <ul>
+          <li>차열 폴리우레아 도막방수재 특허</li>
+          <li>KC 인증 · 환경표지 인증</li>
+          <li>자체 공장 생산 – 품질 직접 관리</li>
+        </ul>
+        <button class="btn btn-navy" data-pick="방수재(폴리우레아)">이 공사 상담 예약</button>
+      </article>
+      <article class="svc-card help">
+        <div class="icon" style="background:rgba(255,255,255,.12)">📞</div>
+        <h3>어떤 공사가 필요한지<br>모르시겠다고요?</h3>
+        <p style="flex:0;margin:10px 0 20px">괜찮습니다. 전화 한 통이면 전문가가 증상을 듣고 맞는 공법을 알려드립니다.</p>
+        <a href="tel:15997041" class="btn btn-call">1599-7041 전화하기</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 시공 현장 -->
+<section class="cases-sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="kicker">OUR WORK</div>
+      <h2>펜테크 손을 거친 건물들</h2>
+      <p>드론으로 찍은 시공 현장입니다. 아파트 단지 외벽·지붕도 통째로 맡아 시공합니다.</p>
+    </div>
+    <div class="gallery">
+      <figure class="g-tall"><img src="images/case-6.webp" alt="지붕이 새로 칠해진 고층 아파트 단지 항공사진" loading="lazy"><figcaption>아파트 지붕 방수</figcaption></figure>
+      <figure><img src="images/case-1.webp" alt="외벽 재도장을 마친 아파트 항공사진" loading="lazy"><figcaption>아파트 외벽 보수·방수 도장</figcaption></figure>
+      <figure><img src="images/case-2.webp" alt="외벽 재도장을 마친 아파트 측면 항공사진" loading="lazy"><figcaption>아파트 외벽 보수·방수 도장</figcaption></figure>
+      <figure><img src="images/case-3.webp" alt="외벽 재도장을 마친 아파트 동 항공사진" loading="lazy"><figcaption>아파트 외벽 보수·방수 도장</figcaption></figure>
+      <figure><img src="images/case-4.webp" alt="산 옆 아파트 단지 외벽 항공사진" loading="lazy"><figcaption>아파트 외벽 보수·방수 도장</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 왜 펜테크 -->
+<section id="why" class="why">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="kicker">WHY PENTECH</div>
+      <h2>한 번 할 때 제대로.<br>다시 공사하지 않도록 만듭니다</h2>
+    </div>
+    <div class="compare">
+      <div class="cmp old">
+        <h3>일반 우레탄 도막 방수</h3>
+        <div class="yr">3~5년</div>
+        <div class="bar"><i style="width:35%"></i></div>
+        <p>다시 공사 → 비용·불편 반복</p>
+      </div>
+      <div class="cmp new">
+        <h3>펜테크 루프가드 (특허)</h3>
+        <div class="yr">10년 이상</div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p>보강시트 + 차열 코팅 복합 구조</p>
+      </div>
+    </div>
+    <div class="points">
+      <div class="pt"><div class="n">01</div><h4>직접 개발한 특허 기술</h4><p>기업부설연구소에서 개발한 방수·차열·바닥재 특허 공법을 씁니다.</p></div>
+      <div class="pt"><div class="n">02</div><h4>자재부터 직접 생산</h4><p>인천 본사·제2공장에서 자재를 만들어 품질을 직접 책임집니다.</p></div>
+      <div class="pt"><div class="n">03</div><h4>과학적인 진단</h4><p>AI·드론 외벽 균열 진단 시스템 ‘에어레카’로 정확히 찾아냅니다.</p></div>
+      <div class="pt"><div class="n">04</div><h4>부분 보수가 쉬움</h4><p>일부 손상 시 윗층만 다시 칠하면 되어 유지비가 적게 듭니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 진행 절차 -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="kicker">PROCESS</div>
+      <h2>상담부터 시공까지, 이렇게 진행됩니다</h2>
+      <p>고객님은 첫 번째 단계만 하시면 됩니다. 나머지는 펜테크가 챙깁니다.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h4>전화 / 예약</h4><p>전화 또는 예약 남기기<br>(이름·번호만)</p></div>
+      <div class="step"><h4>담당자 연락</h4><p>원하시는 시간에<br>담당자가 전화</p></div>
+      <div class="step"><h4>현장 진단</h4><p>기술팀장 방문 +<br>드론으로 원인 확인</p></div>
+      <div class="step"><h4>견적 안내</h4><p>공법·비용·기간을<br>알기 쉽게 설명</p></div>
+      <div class="step"><h4>직영 시공 · 관리</h4><p>펜테크가 직접 시공,<br>공정별 사진·기록 공유</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 특허·인증 -->
+<section id="trust" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="kicker">CERTIFIED</div>
+      <h2>숫자와 서류로 증명합니다</h2>
+      <p>특허·인증·면허를 모두 공개합니다.</p>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-box" style="background:#fff">
+        <h3>📜 보유 특허 (13건)</h3>
+        <ul class="patents">
+          <li>노출식 차열방수 복합공법 (국내·해외)</li>
+          <li>습기유도로를 적용한 옥상 방수층 보수공법</li>
+          <li>무기질 복합 방수공법</li>
+          <li>건축물 외벽 시트보수공법 및 이동식 고정장치</li>
+          <li>건물 외벽 보수보강 및 방수공법</li>
+          <li>건물옥상면 반사차열공법 및 반사차열 적층체</li>
+          <li>차열 특성이 우수한 폴리우레아 도막방수재</li>
+          <li>탄성복합방수구조 및 탄성복합방수공법</li>
+          <li>내마모·차열 미끄럼방지 포장재</li>
+          <li>바닥재 시공방법 / 융복합형 차열방수페인트 / 친환경 폴리우레탄계 바닥 도료</li>
+        </ul>
+      </div>
+      <div>
+        <div class="cert-box" style="background:#fff;margin-bottom:20px">
+          <h3>✅ 인증 · 면허</h3>
+          <div class="tags">
+            <span class="tag g">환경표지 – 폴리우레아</span>
+            <span class="tag g">환경표지 – 루프가드 프리미엄</span>
+            <span class="tag g">환경표지 – 도막형 바닥재</span>
+            <span class="tag g">환경표지 – 미끄럼방지 포장재</span>
+            <span class="tag o">KC 인증 – 폴리우레아</span>
+            <span class="tag o">단체표준 인증</span>
+            <span class="tag o">LH 우수 신기술 선정</span>
+            <span class="tag">건축공사업</span><span class="tag">미장·방수·조적</span>
+            <span class="tag">도장</span><span class="tag">시설물 유지관리업</span><span class="tag">포장</span>
+            <span class="tag">기업부설 연구소</span><span class="tag">여성기업</span>
+          </div>
+        </div>
+        <div class="cert-box" style="background:#fff">
+          <h3>🏢 걸어온 길</h3>
+          <ul class="timeline">
+            <li><b>2007</b><span>(주)펜테크 설립 · 계룡건설 협력업체 등록</span></li>
+            <li><b>2012~2016</b><span>첫 특허 취득 · 루프가드 상표 · 본사 사옥 신축 · LH 우수 신기술</span></li>
+            <li><b>2018~2021</b><span>필리핀 방수재 수출 · 연구개발전담부서 · 노루페인트 MOU</span></li>
+            <li><b>2023~2024</b><span>폴리우레아 KC 인증 · ESG 경영 선포 · 필리핀 학교 시공</span></li>
+            <li><b>2025</b><span>본사·공장 확장 준공 · AI 외벽 진단 ‘에어레카’ 출시 · 베트남 MOU</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 상담 예약 -->
+<section id="book" class="book">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="kicker">RESERVATION</div>
+      <h2>상담 예약, 3번만 누르면 끝</h2>
+      <p>회원가입·로그인 없습니다. 어려우시면 왼쪽 전화번호로 전화 주세요.</p>
+    </div>
+    <div class="book-grid">
+      <aside class="call-box">
+        <h3>전화가 제일 빠릅니다</h3>
+        <p>상담원이 직접 받아 친절히 안내해 드립니다.</p>
+        <a href="tel:15997041" class="num">1599-7041</a>
+        <a href="tel:15997041" class="btn btn-call">📞 지금 전화 걸기</a>
+        <dl>
+          <dt>본사 · 기업부설연구소</dt><dd>인천광역시 서해구 보도진로73번길 10</dd>
+          <dt>제2공장</dt><dd>인천광역시 서해구 백범로810번길 27-1</dd>
+        </dl>
       </aside>
+
+      <div class="wizard" id="wizard">
+        <div class="progress" aria-hidden="true">
+          <div data-p="1" class="on"><i></i>1. 어디가 문제?</div>
+          <div data-p="2"><i></i>2. 건물 종류</div>
+          <div data-p="3"><i></i>3. 연락처</div>
+          <div data-p="4"><i></i>4. 확인</div>
+        </div>
+
+        <!-- 1단계 -->
+        <div class="pane on" data-step="1">
+          <h3>어디가 문제인가요?</h3>
+          <p class="hint">하나만 눌러주세요. 잘 모르시면 “잘 모르겠음”을 누르세요.</p>
+          <div class="opts" data-name="area">
+            <button class="opt" data-v="지붕·옥상" aria-pressed="false"><span class="e">🏠</span>지붕·옥상</button>
+            <button class="opt" data-v="외벽" aria-pressed="false"><span class="e">🧱</span>외벽</button>
+            <button class="opt" data-v="주차장 바닥" aria-pressed="false"><span class="e">🅿️</span>주차장 바닥</button>
+            <button class="opt" data-v="미끄럼방지" aria-pressed="false"><span class="e">🚶</span>미끄러운 바닥</button>
+            <button class="opt" data-v="방수재(폴리우레아)" aria-pressed="false"><span class="e">🛡️</span>방수재 구매</button>
+            <button class="opt" data-v="잘 모르겠음" aria-pressed="false"><span class="e">🤔</span>잘 모르겠음</button>
+          </div>
+        </div>
+
+        <!-- 2단계 -->
+        <div class="pane" data-step="2">
+          <h3>어떤 건물인가요?</h3>
+          <p class="hint">가장 가까운 것을 눌러주세요.</p>
+          <div class="opts" data-name="building">
+            <button class="opt" data-v="아파트" aria-pressed="false"><span class="e">🏢</span>아파트</button>
+            <button class="opt" data-v="단독주택·빌라" aria-pressed="false"><span class="e">🏡</span>주택·빌라</button>
+            <button class="opt" data-v="공장·창고" aria-pressed="false"><span class="e">🏭</span>공장·창고</button>
+            <button class="opt" data-v="교회·종교시설" aria-pressed="false"><span class="e">⛪</span>교회</button>
+            <button class="opt" data-v="상가·빌딩" aria-pressed="false"><span class="e">🏬</span>상가·빌딩</button>
+            <button class="opt" data-v="학교·관공서" aria-pressed="false"><span class="e">🏫</span>학교·관공서</button>
+          </div>
+        </div>
+
+        <!-- 3단계 -->
+        <div class="pane" data-step="3">
+          <h3>연락받으실 번호를 알려주세요</h3>
+          <p class="hint">담당자가 이 번호로 먼저 전화드립니다.</p>
+          <div class="field" id="f-name">
+            <label for="name">성함 <span class="req">(필수)</span></label>
+            <input id="name" type="text" autocomplete="name" placeholder="예) 홍길동">
+            <div class="err">성함을 적어주세요.</div>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone">휴대폰 번호 <span class="req">(필수)</span></label>
+            <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="숫자만 누르세요  예) 01012345678" maxlength="13">
+            <div class="err">휴대폰 번호를 정확히 적어주세요. (예: 010-1234-5678)</div>
+          </div>
+          <div class="field">
+            <label>통화하기 편한 시간</label>
+            <div class="opts two" data-name="time" style="grid-template-columns:repeat(3,1fr)">
+              <button class="opt" style="min-height:70px" data-v="오전 (9~12시)" aria-pressed="false">오전</button>
+              <button class="opt" style="min-height:70px" data-v="오후 (1~6시)" aria-pressed="false">오후</button>
+              <button class="opt" style="min-height:70px" data-v="아무 때나" aria-pressed="true">아무 때나</button>
+            </div>
+          </div>
+          <details style="margin-bottom:18px">
+            <summary style="cursor:pointer;font-weight:800;color:var(--blue);padding:8px 0">＋ 더 적고 싶은 내용이 있으면 누르세요 (선택)</summary>
+            <div class="field" style="margin-top:12px">
+              <label for="addr">현장 지역</label>
+              <input id="addr" type="text" placeholder="예) 인천 서구, 경기 부천시">
+            </div>
+            <div class="field">
+              <label for="memo">하고 싶은 말씀</label>
+              <textarea id="memo" placeholder="예) 장마철마다 3층 천장에 물이 샙니다."></textarea>
+            </div>
+            <div class="field">
+              <label>현장 사진</label>
+              <label class="file-lbl">📷 사진 첨부하기 (휴대폰 사진 가능)
+                <input type="file" id="photo" accept="image/*" multiple>
+              </label>
+              <div class="file-name" id="fileName"></div>
+            </div>
+          </details>
+          <label class="agree"><input type="checkbox" id="agree" checked> 상담을 위해 이름·전화번호를 받는 것에 동의합니다.</label>
+        </div>
+
+        <!-- 4단계 확인 -->
+        <div class="pane" data-step="4">
+          <h3>이대로 접수할까요?</h3>
+          <p class="hint">내용을 확인하시고 아래 주황색 버튼을 눌러주세요.</p>
+          <dl class="summary" id="summary"></dl>
+        </div>
+
+        <!-- 완료 -->
+        <div class="pane" data-step="5">
+          <div class="done">
+            <div class="check">✓</div>
+            <h3>상담 예약이 접수되었습니다</h3>
+            <div class="no" id="ticket">접수번호 PT-0000</div>
+            <p id="doneMsg" style="color:var(--sub)">담당자가 곧 전화드리겠습니다.</p>
+            <p style="color:var(--sub);font-size:.9rem;margin-top:8px">급하시면 <a href="tel:15997041" style="color:var(--orange);font-weight:900">1599-7041</a>로 바로 전화 주세요.</p>
+            <button class="btn btn-ghost" id="restart" style="margin-top:24px">처음 화면으로</button>
+          </div>
+        </div>
+
+        <div class="nav-btns" id="navBtns">
+          <button class="btn btn-ghost" id="prevBtn" style="visibility:hidden">◀ 이전</button>
+          <button class="btn btn-call" id="nextBtn" disabled>다음 ▶</button>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <section class="reviews" aria-labelledby="reviews-title">
-      <h2 id="reviews-title" class="section-title">후기</h2>
-      <form id="review-form" class="review-form" autocomplete="off" novalidate>
-        <div class="field">
-          <label for="nick">별명 <span class="count" id="nick-count">0/10</span></label>
-          <input id="nick" type="text" placeholder="별명을 입력하세요 (최대 10자)">
-        </div>
-        <div class="field">
-          <label for="text">후기 내용 <span class="count" id="text-count">0/100</span></label>
-          <textarea id="text" rows="3" placeholder="후기를 입력하세요 (최대 100자)"></textarea>
-        </div>
-        <button type="submit" id="review-submit" class="btn-primary" disabled>등록</button>
-      </form>
-      <p id="review-empty" class="review-empty">아직 후기가 없습니다.</p>
-      <ul id="review-list" class="review-list" hidden></ul>
-    </section>
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="kicker">FAQ</div>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details><summary>인터넷이 서툰데 꼭 여기서 예약해야 하나요?</summary><p>아닙니다. <b>1599-7041</b>로 전화 주시면 상담원이 직접 받아 예약까지 도와드립니다. 홈페이지 예약은 전화가 어려운 시간에 편하게 남기실 수 있도록 만든 것입니다.</p></details>
+      <details><summary>어떤 공사가 필요한지 몰라도 되나요?</summary><p>네. “비가 새요”, “벽에 금이 갔어요”처럼 증상만 말씀해 주시면 담당자가 현장을 보고 맞는 공법을 안내해 드립니다.</p></details>
+      <details><summary>사진이 꼭 있어야 하나요?</summary><p>없어도 됩니다. 사진이 있으면 상담이 조금 더 빨라질 뿐, 이름과 전화번호만으로 충분히 접수됩니다.</p></details>
+      <details><summary>일반 방수와 루프가드는 무엇이 다른가요?</summary><p>일반 우레탄 방수는 보통 3~5년 정도 버티지만, 루프가드는 보강시트와 차열 코팅을 겹쳐 시공하는 특허 공법으로 10년 이상을 목표로 합니다. 또 여름철 옥상 온도를 낮춰 냉방비 절감에도 도움이 됩니다.</p></details>
+      <details><summary>아파트나 교회처럼 큰 건물도 가능한가요?</summary><p>가능합니다. 아파트 외벽·지붕, 공장, 교회, 학교, 지하주차장 등 다양한 건물을 시공하고 있으며 관급 공사 경험도 있습니다.</p></details>
+    </div>
+  </div>
+</section>
+</main>
 
-    <section class="info" aria-labelledby="info-title">
-      <h2 id="info-title" class="section-title">영업 안내</h2>
-      <dl class="info-grid">
-        <div><dt>영업시간</dt><dd>매일 18:00 – 24:00</dd></div>
-        <div><dt>위치</dt><dd>서울시 달빛구 보름로 12</dd></div>
-        <div><dt>휴무</dt><dd>연중무휴</dd></div>
-      </dl>
-    </section>
-  </main>
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <h4>(주)펜테크</h4>
+        <p>건물의 상처를 발견하고, 치유하며, 오래도록 지켜냅니다.<br>방수 · 도장 · 포장 건물보수 전문기업</p>
+      </div>
+      <div>
+        <h4>연락처</h4>
+        <p>고객 상담 <b style="color:#fff">1599-7041</b><br>본사 · 연구소: 인천광역시 서해구 보도진로73번길 10<br>제2공장: 인천광역시 서해구 백범로810번길 27-1</p>
+      </div>
+      <div>
+        <h4>더 알아보기</h4>
+        <p><a href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener">유튜브 옥상남TV</a><br>
+        <a href="https://blog.naver.com/p5727804" target="_blank" rel="noopener">네이버 블로그</a><br>
+        <a href="https://pentech.kr/kor/main/" target="_blank" rel="noopener">현재 홈페이지</a></p>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© PENTECH Co., Ltd. 개선 시안</span>
+      <button class="demo-link" id="openAdmin">🔒 (시연용) 접수 내역 보기</button>
+    </div>
+  </div>
+</footer>
 
-  <footer class="site-footer">© 2026 달빛 카페</footer>
+<!-- 하단 고정 바 -->
+<div class="fixbar" role="region" aria-label="빠른 상담">
+  <div class="in">
+    <div class="txt"><b>누수·균열, 지금 상담하세요</b>예약은 언제든 남겨두실 수 있습니다</div>
+    <a href="tel:15997041" class="btn btn-call">📞 전화 상담</a>
+    <a href="#book" class="btn btn-navy">📝 예약 남기기</a>
+  </div>
+</div>
+
+<!-- 관리자 모달(시연용) -->
+<div class="modal" id="admin" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal-box">
+    <h3 id="adminTitle">접수 내역 (시연용)</h3>
+    <p style="font-size:.85rem;color:var(--sub)">실제 서버가 없으므로 이 브라우저(localStorage)에 저장된 내역만 보입니다. 실제 운영 시에는 담당자 문자/이메일 알림으로 연결합니다.</p>
+    <div id="adminList"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" style="min-height:48px" id="clearAll">전체 삭제</button>
+      <button class="btn btn-navy" style="min-height:48px" id="closeAdmin">닫기</button>
+    </div>
+  </div>
 </div>
 
 <script>
-(function () {
-  'use strict';
+(function(){
+  const KEY='pentech_inquiries';
+  const state={area:null,building:null,time:'아무 때나'};
+  let step=1;
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const nextBtn=$('#nextBtn'), prevBtn=$('#prevBtn');
 
-  /* ---------- 상수 ---------- */
-  var KEY_CART = 'moonlight-cart';
-  var KEY_REVIEWS = 'moonlight-reviews';
-  var KEY_THEME = 'moonlight-theme';
-  var NICK_MAX = 10;
-  var TEXT_MAX = 100;
-
-  var MENU = [
-    { id: 1,  name: '달빛 라떼',       category: '커피',   price: 6500 },
-    { id: 2,  name: '아메리카노',      category: '커피',   price: 4500 },
-    { id: 3,  name: '카페라떼',        category: '커피',   price: 5500 },
-    { id: 4,  name: '콜드브루',        category: '커피',   price: 5500 },
-    { id: 5,  name: '보름달 밀크티',   category: '음료',   price: 6800 },
-    { id: 6,  name: '캐모마일 티',     category: '음료',   price: 5500 },
-    { id: 7,  name: '유자 에이드',     category: '음료',   price: 6000 },
-    { id: 8,  name: '오미자 티',       category: '음료',   price: 5800 },
-    { id: 9,  name: '초승달 아포가토', category: '디저트', price: 7000 },
-    { id: 10, name: '달 모양 쿠키',    category: '디저트', price: 3500 },
-    { id: 11, name: '밤 몽블랑',       category: '디저트', price: 7500 },
-    { id: 12, name: '티라미수',        category: '디저트', price: 7000 }
-  ];
-  var ICON_OF = { '커피': 'coffee', '음료': 'drink', '디저트': 'dessert' };
-
-  // 아이콘은 이 파일 안의 고정된 값이다. (사용자가 입력한 글자는 절대 여기에 넣지 않는다)
-  var SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  var ICONS = {
-    all: SVG_OPEN + '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>',
-    coffee: SVG_OPEN + '<path d="M4 9h12v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.2a2.4 2.4 0 0 1 0 4.8H15.6"/><path d="M8 3.5c0 1 1 1.3 1 2.3S8 7 8 7"/><path d="M12 3.5c0 1 1 1.3 1 2.3S12 7 12 7"/></svg>',
-    drink: SVG_OPEN + '<path d="M6 8h12l-1.3 10.6a2 2 0 0 1-2 1.7H9.3a2 2 0 0 1-2-1.7L6 8z"/><path d="M6.7 13h10.6"/><path d="M13.5 8l1.6-5H18"/></svg>',
-    dessert: SVG_OPEN + '<path d="M3.5 20h17"/><path d="M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 15.5c1.4 1.1 2.3 1.1 3.5 0s2.2-1.1 3.5 0 2.3 1.1 3.5 0 2.2-1.1 3.5 0"/><path d="M12 12V9.5"/><path d="M12 6.3c.8.9.8 1.8 0 2.6-.8-.8-.8-1.7 0-2.6z"/></svg>'
+  // 글자 크게
+  const fontBtn=$('#fontBtn');
+  try{ if(localStorage.getItem('pt_big')==='1'){document.documentElement.classList.add('big');fontBtn.setAttribute('aria-pressed','true');fontBtn.textContent='가 글자 보통';} }catch(e){}
+  fontBtn.onclick=()=>{
+    const on=document.documentElement.classList.toggle('big');
+    fontBtn.setAttribute('aria-pressed',on);fontBtn.textContent=on?'가 글자 보통':'가 글자 크게';
+    try{localStorage.setItem('pt_big',on?'1':'0')}catch(e){}
   };
 
-  /* ---------- 도우미 ---------- */
-  function $(id) { return document.getElementById(id); }
-
-  // 사용자가 입력한 글자가 들어가는 곳은 모두 textContent로만 채운다.
-  function make(tag, className, text) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
-  function setIcon(node, name) { node.innerHTML = ICONS[name]; }
-
-  function readJSON(key) {
-    try {
-      var raw = localStorage.getItem(key);
-      return raw === null ? null : JSON.parse(raw);
-    } catch (e) { return null; }
-  }
-  function writeJSON(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-  }
-
-  function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
-
-  var segmenter = (typeof Intl !== 'undefined' && Intl.Segmenter) ? new Intl.Segmenter('ko', { granularity: 'grapheme' }) : null;
-  function glyphs(s) {
-    return segmenter ? Array.from(segmenter.segment(s), function (x) { return x.segment; }) : Array.from(s);
-  }
-  function glen(s) { return glyphs(s).length; }
-
-  /* ---------- 라이트·다크 모드 ---------- */
-  var root = document.documentElement;
-  var toggle = $('theme-toggle');
-
-  function currentTheme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
-  function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    toggle.setAttribute('aria-checked', String(theme === 'dark'));
-  }
-  function savedTheme() {
-    try {
-      var v = localStorage.getItem(KEY_THEME);
-      return (v === 'light' || v === 'dark') ? v : null;
-    } catch (e) { return null; }
-  }
-
-  applyTheme(currentTheme());
-  toggle.addEventListener('click', function () {
-    var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    try { localStorage.setItem(KEY_THEME, next); } catch (e) {}
-  });
-
-  // 토글을 누른 적이 없으면, 기기 설정이 바뀔 때 화면도 따라 바꾼다.
-  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-  if (mq) {
-    var onSchemeChange = function (e) {
-      if (savedTheme()) return;
-      applyTheme(e.matches ? 'light' : 'dark');
-    };
-    if (mq.addEventListener) mq.addEventListener('change', onSchemeChange);
-    else if (mq.addListener) mq.addListener(onSchemeChange);
-  }
-
-  /* ---------- 분류 아이콘 채우기 ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-icon]'), function (node) {
-    setIcon(node, node.getAttribute('data-icon'));
-  });
-
-  /* ---------- 메뉴 카드 ---------- */
-  var grid = $('grid');
-  var cards = MENU.map(function (item) {
-    var card = make('article', 'card');
-    card.setAttribute('data-id', String(item.id));
-
-    var cat = make('div', 'card-cat');
-    var ico = make('span', 'ico');
-    setIcon(ico, ICON_OF[item.category]);
-    cat.appendChild(ico);
-    cat.appendChild(make('span', '', item.category));
-
-    var add = make('button', 'btn-add', '담기');
-    add.type = 'button';
-    add.setAttribute('aria-label', item.name + ' 장바구니에 담기');
-
-    card.appendChild(cat);
-    card.appendChild(make('h3', 'card-name', item.name));
-    card.appendChild(make('div', 'card-price', won(item.price)));
-    card.appendChild(add);
-    grid.appendChild(card);
-    return { el: card, item: item };
-  });
-
-  /* ---------- 검색 + 분류 (함께 적용) ---------- */
-  var searchEl = $('search');
-  var resultMsg = $('result-msg');
-  var catButtons = Array.prototype.slice.call(document.querySelectorAll('.cat-btn'));
-  var activeCat = '전체';
-
-  function norm(s) { return s.normalize('NFC').toLowerCase(); }
-
-  function applyFilter() {
-    var q = norm(searchEl.value.trim());
-    var count = 0;
-    cards.forEach(function (c) {
-      var okCat = activeCat === '전체' || c.item.category === activeCat;
-      var okQuery = q === '' || norm(c.item.name).indexOf(q) !== -1;
-      var show = okCat && okQuery;
-      c.el.hidden = !show;
-      if (show) count++;
-    });
-    if (q === '') resultMsg.textContent = '';
-    else resultMsg.textContent = count > 0 ? '검색 결과가 총 ' + count + '개입니다.' : '검색 결과가 없습니다.';
-  }
-
-  searchEl.addEventListener('input', applyFilter);
-  catButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      activeCat = btn.getAttribute('data-cat');
-      catButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      applyFilter();
+  // 선택 버튼
+  $$('.opts').forEach(g=>{
+    g.addEventListener('click',e=>{
+      const b=e.target.closest('.opt'); if(!b) return;
+      g.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed','false'));
+      b.setAttribute('aria-pressed','true');
+      state[g.dataset.name]=b.dataset.v;
+      update();
+      // 1·2단계는 누르면 자동으로 다음으로
+      if(g.dataset.name==='area'&&step===1) setTimeout(()=>go(2),250);
+      if(g.dataset.name==='building'&&step===2) setTimeout(()=>go(3),250);
     });
   });
 
-  /* ---------- 장바구니 ---------- */
-  var cartList = $('cart-list');
-  var cartEmpty = $('cart-empty');
-  var cartTotal = $('cart-total');
-  var cartClear = $('cart-clear');
-  var cart = {};   // { 메뉴 번호: 수량 }
+  // 히어로 / 서비스 카드에서 바로 선택
+  $$('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
+    const v=b.dataset.pick;
+    const opt=document.querySelector('.opts[data-name="area"] .opt[data-v="'+v+'"]');
+    $$('.opts[data-name="area"] .opt').forEach(o=>o.setAttribute('aria-pressed','false'));
+    if(opt) opt.setAttribute('aria-pressed','true');
+    state.area=v; go(2);
+    $('#book').scrollIntoView({behavior:'smooth'});
+  }));
 
-  function menuById(id) {
-    for (var i = 0; i < MENU.length; i++) if (MENU[i].id === id) return MENU[i];
-    return null;
+  // 전화번호 자동 하이픈
+  const phone=$('#phone');
+  phone.addEventListener('input',()=>{
+    let d=phone.value.replace(/\D/g,'').slice(0,11);
+    if(d.length>7) d=d.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3');
+    else if(d.length>3) d=d.replace(/(\d{3})(\d+)/,'$1-$2');
+    phone.value=d; $('#f-phone').classList.remove('bad'); update();
+  });
+  $('#name').addEventListener('input',()=>{$('#f-name').classList.remove('bad');update();});
+  $('#agree').addEventListener('change',update);
+  $('#photo').addEventListener('change',e=>{
+    const n=e.target.files.length; $('#fileName').textContent=n?('✔ 사진 '+n+'장 선택됨'):'';
+  });
+
+  const phoneOk=()=>/^01[016789]-\d{3,4}-\d{4}$/.test(phone.value);
+  const nameOk=()=>$('#name').value.trim().length>=2;
+
+  function canNext(){
+    if(step===1) return !!state.area;
+    if(step===2) return !!state.building;
+    if(step===3) return nameOk()&&phoneOk()&&$('#agree').checked;
+    return true;
   }
+  function update(){
+    nextBtn.disabled = step===3 ? !$('#agree').checked : !canNext();
+    nextBtn.textContent = step===4 ? '✔ 접수하기' : (step===3 ? '다음 – 내용 확인 ▶' : '다음 ▶');
+    prevBtn.style.visibility = (step>1&&step<5)?'visible':'hidden';
+    $('#navBtns').style.display = step===5?'none':'flex';
+    $$('.progress div').forEach(p=>p.classList.toggle('on',+p.dataset.p<=step));
+  }
+  function go(n){
+    step=n;
+    $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.step===n));
+    if(n===4) renderSummary();
+    update();
+  }
+  function renderSummary(){
+    const rows=[['문제 부위',state.area],['건물 종류',state.building],['성함',$('#name').value.trim()],['연락처',phone.value],['통화 시간',state.time]];
+    if($('#addr').value.trim()) rows.push(['현장 지역',$('#addr').value.trim()]);
+    if($('#memo').value.trim()) rows.push(['남긴 말씀',$('#memo').value.trim()]);
+    if($('#photo').files.length) rows.push(['사진',$('#photo').files.length+'장']);
+    $('#summary').innerHTML=rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join('');
+  }
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-  function loadCart() {
-    var data = readJSON(KEY_CART);
-    var result = {};
-    if (data && typeof data === 'object' && !Array.isArray(data)) {
-      Object.keys(data).forEach(function (key) {
-        var id = Number(key);
-        var qty = data[key];
-        if (menuById(id) && Number.isSafeInteger(qty) && qty >= 1) result[id] = qty;
-      });
+  nextBtn.onclick=()=>{
+    if(step===3){
+      let ok=true;
+      if(!nameOk()){$('#f-name').classList.add('bad');ok=false;}
+      if(!phoneOk()){$('#f-phone').classList.add('bad');ok=false;}
+      if(!ok){(nameOk()?phone:$('#name')).focus();return;}
     }
-    cart = result;
+    if(step===4){ submit(); return; }
+    go(step+1);
+  };
+  prevBtn.onclick=()=>go(step-1);
+
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function submit(){
+    const list=load();
+    const no='PT-'+String(Date.now()).slice(-6);
+    list.unshift({no,at:new Date().toLocaleString('ko-KR'),area:state.area,building:state.building,
+      name:$('#name').value.trim(),phone:phone.value,time:state.time,addr:$('#addr').value.trim(),
+      memo:$('#memo').value.trim(),photos:$('#photo').files.length});
+    try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}
+    $('#ticket').textContent='접수번호 '+no;
+    $('#doneMsg').innerHTML='<b>'+esc($('#name').value.trim())+'</b>님, <b>'+(state.time==='아무 때나'?'빠른 시간 안':esc(state.time.split(' ')[0]))+'</b>에 <b>'+esc(phone.value)+'</b>로 담당자가 전화드리겠습니다.';
+    go(5);
+    $('#wizard').scrollIntoView({behavior:'smooth',block:'center'});
   }
-  function saveCart() { writeJSON(KEY_CART, cart); }
+  $('#restart').onclick=()=>{
+    state.area=null;state.building=null;state.time='아무 때나';
+    $$('.opts .opt').forEach(o=>o.setAttribute('aria-pressed',o.dataset.v==='아무 때나'?'true':'false'));
+    ['#name','#addr','#memo'].forEach(s=>$(s).value='');phone.value='';$('#photo').value='';$('#fileName').textContent='';
+    go(1);
+  };
 
-  function renderCart() {
-    cartList.textContent = '';
-    var total = 0;
-    var kinds = 0;
-    MENU.forEach(function (m) {
-      var qty = cart[m.id];
-      if (!qty) return;
-      kinds++;
-      total += m.price * qty;
-
-      var li = make('li', 'cart-item');
-      li.appendChild(make('div', 'cart-item-name', m.name));
-
-      var row = make('div', 'cart-item-row');
-      var q = make('div', 'qty');
-      var minus = make('button', '', '−');
-      minus.type = 'button';
-      minus.setAttribute('data-act', 'dec');
-      minus.setAttribute('data-id', String(m.id));
-      minus.setAttribute('aria-label', m.name + ' 수량 줄이기');
-      var plus = make('button', '', '+');
-      plus.type = 'button';
-      plus.setAttribute('data-act', 'inc');
-      plus.setAttribute('data-id', String(m.id));
-      plus.setAttribute('aria-label', m.name + ' 수량 늘리기');
-      q.appendChild(minus);
-      q.appendChild(make('span', 'qty-num', String(qty)));
-      q.appendChild(plus);
-
-      row.appendChild(q);
-      row.appendChild(make('span', 'cart-line-price', won(m.price * qty)));
-      li.appendChild(row);
-      cartList.appendChild(li);
-    });
-
-    cartList.hidden = kinds === 0;
-    cartEmpty.hidden = kinds !== 0;
-    cartClear.disabled = kinds === 0;
-    cartTotal.textContent = '합계: ' + won(total);
+  // 시연용 관리자
+  const admin=$('#admin');
+  function renderAdmin(){
+    const l=load();
+    $('#adminList').innerHTML=l.length?'<table><tr><th>접수번호/일시</th><th>고객</th><th>내용</th></tr>'+l.map(r=>
+      '<tr><td><b>'+r.no+'</b><br>'+esc(r.at)+'</td><td>'+esc(r.name)+'<br>'+esc(r.phone)+'<br><small>'+esc(r.time)+'</small></td><td>'+esc(r.area)+' / '+esc(r.building)+(r.addr?'<br>'+esc(r.addr):'')+(r.memo?'<br>'+esc(r.memo):'')+(r.photos?'<br>사진 '+r.photos+'장':'')+'</td></tr>').join('')+'</table>'
+      :'<p style="padding:30px 0;text-align:center;color:var(--sub)">아직 접수된 내역이 없습니다.</p>';
   }
+  $('#openAdmin').onclick=()=>{renderAdmin();admin.classList.add('on');};
+  $('#closeAdmin').onclick=()=>admin.classList.remove('on');
+  admin.onclick=e=>{if(e.target===admin)admin.classList.remove('on')};
+  $('#clearAll').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){};renderAdmin();};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')admin.classList.remove('on')});
 
-  function addToCart(id) { cart[id] = (cart[id] || 0) + 1; saveCart(); renderCart(); }
-  function removeOne(id) {
-    if (!cart[id]) return;
-    cart[id] -= 1;
-    if (cart[id] <= 0) delete cart[id];
-    saveCart();
-    renderCart();
-  }
-
-  grid.addEventListener('click', function (e) {
-    var btn = e.target.closest('.btn-add');
-    if (!btn) return;
-    addToCart(Number(btn.closest('.card').getAttribute('data-id')));
-  });
-  cartList.addEventListener('click', function (e) {
-    var btn = e.target.closest('button[data-act]');
-    if (!btn) return;
-    var id = Number(btn.getAttribute('data-id'));
-    if (btn.getAttribute('data-act') === 'inc') addToCart(id);
-    else removeOne(id);
-  });
-  cartClear.addEventListener('click', function () {
-    cart = {};
-    saveCart();
-    renderCart();
-  });
-
-  /* ---------- 후기 ---------- */
-  var form = $('review-form');
-  var nickEl = $('nick');
-  var textEl = $('text');
-  var nickCount = $('nick-count');
-  var textCount = $('text-count');
-  var submitBtn = $('review-submit');
-  var reviewList = $('review-list');
-  var reviewEmpty = $('review-empty');
-  var reviews = [];   // 새 후기가 맨 앞
-
-  function pad(n) { return String(n).padStart(2, '0'); }
-  function dateText(ts) {
-    var d = new Date(ts);
-    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-  }
-
-  function validForm() {
-    var nick = nickEl.value.trim();
-    var text = textEl.value.trim();
-    return nick !== '' && text !== '' && glen(nickEl.value) <= NICK_MAX && glen(textEl.value) <= TEXT_MAX;
-  }
-  function refreshForm() {
-    nickCount.textContent = glen(nickEl.value) + '/' + NICK_MAX;
-    textCount.textContent = glen(textEl.value) + '/' + TEXT_MAX;
-    submitBtn.disabled = !validForm();
-  }
-
-  // 글자 수 제한: 한글을 조합하는 중에는 건드리지 않고, 조합이 끝나면 넘친 글자를 자른다.
-  function bindLimit(el, max) {
-    var composing = false;
-    function clamp() {
-      var chars = glyphs(el.value);
-      if (chars.length > max) el.value = chars.slice(0, max).join('');
-    }
-    el.addEventListener('compositionstart', function () { composing = true; });
-    el.addEventListener('compositionend', function () { composing = false; clamp(); refreshForm(); });
-    el.addEventListener('input', function () { if (!composing) clamp(); refreshForm(); });
-  }
-  bindLimit(nickEl, NICK_MAX);
-  bindLimit(textEl, TEXT_MAX);
-
-  function loadReviews() {
-    var data = readJSON(KEY_REVIEWS);
-    var result = [];
-    if (Array.isArray(data)) {
-      data.forEach(function (r) {
-        if (!r || typeof r.nick !== 'string' || typeof r.text !== 'string' || typeof r.at !== 'number' || !isFinite(r.at)) return;
-        var nick = r.nick.trim();
-        var text = r.text.trim();
-        if (nick === '' || text === '' || glen(nick) > NICK_MAX || glen(text) > TEXT_MAX) return;
-        result.push({ nick: nick, text: text, at: r.at });
-      });
-    }
-    result.sort(function (a, b) { return b.at - a.at; });   // 새 후기가 맨 위
-    reviews = result;
-  }
-  function saveReviews() { writeJSON(KEY_REVIEWS, reviews); }
-
-  function renderReviews() {
-    reviewList.textContent = '';
-    reviews.forEach(function (r) {
-      var li = make('li', 'review');
-      var meta = make('div', 'review-meta');
-      meta.appendChild(make('span', 'review-nick', r.nick));       // textContent: 입력한 글자 그대로
-      meta.appendChild(make('span', 'review-date', dateText(r.at)));
-      li.appendChild(meta);
-      li.appendChild(make('p', 'review-text', r.text));            // textContent: 입력한 글자 그대로
-      reviewList.appendChild(li);
-    });
-    reviewList.hidden = reviews.length === 0;
-    reviewEmpty.hidden = reviews.length !== 0;
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!validForm()) return;
-    reviews.unshift({ nick: nickEl.value.trim(), text: textEl.value.trim(), at: Date.now() });
-    saveReviews();
-    renderReviews();
-    nickEl.value = '';
-    textEl.value = '';
-    refreshForm();
-  });
-
-  /* ---------- 시작 ---------- */
-  loadCart();
-  renderCart();
-  loadReviews();
-  renderReviews();
-  refreshForm();
-  applyFilter();
+  update();
 })();
 </script>
 </body>
